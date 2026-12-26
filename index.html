@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hán Ngữ Studio — Học Từ Vựng Tiếng Trung (Sơ cấp & Trung cấp)</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #162033;
+      --muted: #5d6b85;
+      --border: #dce3ee;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.11);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2845;
+      --text: #e8eefc;
+      --muted: #94a3c4;
+      --border: #263455;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .hanzi-font {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .pill.accent {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    /* Nav */
+    .tabs {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+    .section { display: none; animation: fadeIn 0.2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-warning { background: var(--warning); color: #fff; border-color: var(--warning); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Auth Overlay */
+    #authScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 45%), var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    #authScreen.hidden { display: none; }
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+    .auth-tabs button { border: none; background: transparent; }
+    .auth-tabs button.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
+
+    /* Filters Row */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .toolbar > * { flex: 1 1 160px; }
+    .toolbar .grow-0 { flex: 0 0 auto; }
+
+    /* 3D Flashcard */
+    .flashcard-wrap {
+      max-width: 640px;
+      margin: 10px auto 22px;
+      perspective: 1200px;
+    }
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .card-face.back { transform: rotateY(180deg); }
+    .fc-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .fc-hanzi {
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 10px 0 4px;
+    }
+    .fc-pinyin {
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .fc-meaning {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+    .fc-example {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px 16px;
+      width: 100%;
+      text-align: left;
+      margin-top: 10px;
+    }
+    .fc-thumb {
+      max-height: 92px;
+      border-radius: 10px;
+      margin-top: 8px;
+      object-fit: cover;
+    }
+
+    .srs-bar {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .nav-row {
+      max-width: 640px;
+      margin: 14px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Practice Modes */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      padding: 11px 12px;
+      text-align: left;
+      justify-content: flex-start;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .quiz-option {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      text-align: left;
+      font-weight: 500;
+    }
+    .quiz-option.correct { background: rgba(16, 185, 129, 0.16); border-color: var(--success); color: var(--success); }
+    .quiz-option.wrong { background: rgba(239, 68, 68, 0.14); border-color: var(--danger); color: var(--danger); }
+    .chip-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin: 10px 0;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+    }
+    .feedback.ok { background: rgba(16, 185, 129, 0.15); color: #047857; }
+    [data-theme="dark"] .feedback.ok { color: #34d399; }
+    .feedback.bad { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+    [data-theme="dark"] .feedback.bad { color: #f87171; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .srs-bar { grid-template-columns: 1fr; }
+      .flashcard { min-height: 390px; }
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.due { background: rgba(239, 68, 68, 0.14); color: var(--danger); }
+    .badge.ok { background: rgba(16, 185, 129, 0.14); color: var(--success); }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="authScreen">
+    <div class="auth-box">
+      <div class="brand" style="justify-content:center; margin-bottom:6px;">
+        <div class="brand-badge hanzi-font">汉</div>
+        <span>Hán Ngữ Studio</span>
+      </div>
+      <p class="muted" style="text-align:center;">Mỗi tài khoản lưu tiến độ & SRS riêng biệt. Kho từ máy chủ cập nhật chung không làm mất dữ liệu cá nhân.</p>
+
+      <div class="auth-tabs">
+        <button id="authTabLogin" class="active" onclick="switchAuthTab('login')">Đăng nhập</button>
+        <button id="authTabRegister" onclick="switchAuthTab('register')">Đăng ký</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label>Tên tài khoản</label>
+          <input id="authUsername" type="text" required placeholder="VD: lan2026 hoặc admin" />
+        </div>
+        <div class="form-group">
+          <label>Mật khẩu</label>
+          <input id="authPassword" type="password" required placeholder="Nhập mật khẩu" />
+        </div>
+        <div class="form-group" id="authRoleGroup" style="display:none;">
+          <label>Vai trò tài khoản</label>
+          <select id="authRole">
+            <option value="learner">Người học (Tiến độ riêng)</option>
+            <option value="admin">Admin / Giáo viên (Cập nhật kho từ chung)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;" id="authSubmitBtn">Đăng nhập</button>
+      </form>
+
+      <div style="margin-top:14px; font-size:0.8rem; color:var(--muted); background:var(--surface-2); padding:10px 12px; border-radius:10px;">
+        <strong>Tài khoản mẫu có sẵn:</strong><br/>
+        • Học viên: <code>hocvien</code> / <code>123456</code><br/>
+        • Admin máy chủ: <code>admin</code> / <code>admin123</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge hanzi-font">汉</div>
+        <span>Hán Ngữ Studio</span>
+      </div>
+
+      <div class="stats-bar">
+        <span class="pill accent">🔥 Streak: <span id="statStreak">0</span></span>
+        <span class="pill">🎯 Đúng: <span id="statAcc">0%</span></span>
+        <span class="pill">⏳ Cần ôn: <span id="statDue">0</span></span>
+        <span class="pill">👤 <span id="currentUserLabel">-</span></span>
+        <button class="btn-sm" onclick="toggleTheme()" id="themeBtn" title="Đổi giao diện Sáng/Tối">🌙</button>
+        <button class="btn-sm" onclick="logout()">Đăng xuất</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('flashcard')">🗂️ Flashcard 3D</button>
+      <button class="tab-btn" onclick="switchTab('practice')">🧠 Ôn tập (11 chế độ)</button>
+      <button class="tab-btn" onclick="switchTab('vocab')">📚 Quản lý từ vựng</button>
+      <button class="tab-btn" onclick="switchTab('server')">☁️ Máy chủ & Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: FLASHCARD 3D -->
+    <section id="tab-flashcard" class="section active">
+      <div class="toolbar">
+        <select id="fcFilterLevel" onchange="renderFlashcardQueue()">
+          <option value="all">Tất cả cấp độ</option>
+        </select>
+        <select id="fcFilterTopic" onchange="renderFlashcardQueue()">
+          <option value="all">Tất cả chủ đề</option>
+        </select>
+        <button class="grow-0" onclick="shuffleQueue()">🔀 Xáo trộn</button>
+        <button class="grow-0 btn-primary" onclick="openWordModal()">➕ Thêm từ</button>
+      </div>
+
+      <div class="flashcard-wrap">
+        <div class="flashcard" id="flashcardEl" onclick="flipCard()">
+          <div class="card-face front">
+            <div class="fc-meta">
+              <span id="fcLevelBadge" class="badge">-</span>
+              <span id="fcIndexLabel">0 / 0</span>
+            </div>
+            <div>
+              <div class="fc-hanzi hanzi-font" id="fcHanzi">你好</div>
+              <div class="fc-pinyin" id="fcPinyin">nǐ hǎo</div>
+              <div class="muted" id="fcPos" style="margin-top:4px;">Danh từ</div>
+              <img id="fcImgFront" class="fc-thumb" style="display:none;" alt="minh họa" />
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button class="btn-sm btn-primary" onclick="event.stopPropagation(); speakCurrentWord()">🔊 Nghe phát âm</button>
+              <span class="muted">Nhấn vào thẻ để lật</span>
+            </div>
+          </div>
+
+          <div class="card-face back">
+            <div class="fc-meta">
+              <span id="fcTopicBadge" class="badge">-</span>
+              <span id="fcStatusBadge" class="badge">-</span>
+            </div>
+            <div style="width:100%;">
+              <div class="fc-meaning" id="fcMeaning">Xin chào</div>
+              <div class="muted" id="fcPosBack">-</div>
+              <div class="fc-example">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong class="hanzi-font" id="fcExZh" style="font-size:1.05rem;">-</strong>
+                  <button class="btn-sm" onclick="event.stopPropagation(); speakExample()">🔊</button>
+                </div>
+                <div id="fcExPy" class="muted" style="color:var(--primary); margin:3px 0;">-</div>
+                <div id="fcExVi" style="font-size:0.9rem;">-</div>
+              </div>
+            </div>
+            <div class="muted">Đánh giá mức độ nhớ bên dưới để SRS sắp xếp lại</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="srs-bar">
+        <button class="btn-danger" onclick="gradeSRS('again')">😓 Quên (Ôn ngay)</button>
+        <button class="btn-warning" onclick="gradeSRS('hard')">🤔 Khó (Ưu tiên sớm)</button>
+        <button class="btn-success" onclick="gradeSRS('good')">✅ Nhớ (Giãn lịch)</button>
+      </div>
+
+      <div class="nav-row">
+        <button onclick="prevCard()">⬅️ Trước</button>
+        <span class="muted" id="fcDueNote">Đang ưu tiên từ khó / đến hạn</span>
+        <button onclick="nextCard()">Tiếp ➡️</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRACTICE (11 MODES) -->
+    <section id="tab-practice" class="section">
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:10px;">Chọn chế độ luyện tập</h3>
+        <div class="mode-grid" id="modeGrid"></div>
+      </div>
+
+      <div class="card" id="practiceArena">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h3 id="practiceTitle">Trắc nghiệm 4 đáp án</h3>
+          <button class="btn-sm btn-primary" onclick="loadPracticeQuestion()">🔄 Câu khác</button>
+        </div>
+        <div id="practiceBody"></div>
+        <div id="practiceFeedback"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VOCAB MANAGEMENT -->
+    <section id="tab-vocab" class="section">
+      <div class="toolbar">
+        <input id="vocabSearch" type="text" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa..." oninput="renderVocabTable()" />
+        <select id="vocabLevelFilter" onchange="renderVocabTable()"><option value="all">Tất cả cấp độ</option></select>
+        <select id="vocabTopicFilter" onchange="renderVocabTable()"><option value="all">Tất cả chủ đề</option></select>
+        <button class="grow-0 btn-primary" onclick="openWordModal()">➕ Thêm từ mới</button>
+        <button class="grow-0" onclick="exportMyVocabJSON()">⬇️ Xuất JSON</button>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chữ Hán</th>
+              <th>Pinyin</th>
+              <th>Nghĩa tiếng Việt</th>
+              <th>Loại từ</th>
+              <th>Cấp độ / Chủ đề</th>
+              <th>Nguồn</th>
+              <th>SRS</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="vocabTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: SERVER & ADMIN -->
+    <section id="tab-server" class="section">
+      <div class="grid-2" style="gap:16px;">
+        <div class="card">
+          <h3 style="margin-bottom:8px;">☁️ Đồng bộ kho từ từ máy chủ</h3>
+          <p class="muted" style="margin-bottom:12px;">
+            Mỗi người học có dữ liệu tiến độ (<code>progress</code>, <code>SRS</code>, <code>streak</code>) tách biệt. Khi máy chủ/Admin cập nhật thêm từ mới, học viên bấm đồng bộ để nhận từ mới mà <strong>không mất lịch sử học</strong>.
+          </p>
+          <div class="form-group">
+            <label>URL file JSON từ vựng máy chủ (tuỳ chọn, ví dụ GitHub Raw / Supabase)</label>
+            <input id="serverUrlInput" type="url" placeholder="https://.../vocab-catalog.json" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="syncFromServerUrl()">🔄 Kéo từ mới từ URL</button>
+            <button onclick="exportCatalogJSON()">📤 Tải file JSON kho chung</button>
+          </div>
+          <div id="serverSyncMsg" class="muted" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px;">🛡️ Khu vực Admin (Cập nhật kho chung)</h3>
+          <p class="muted" id="adminStatusNote" style="margin-bottom:12px;">Chỉ tài khoản Admin mới có thể đẩy từ mới vào kho chung cho tất cả người dùng.</p>
+          <div id="adminControls" style="display:none;">
+            <div class="form-group">
+              <label>Dán mảng JSON từ vựng mới để đẩy vào kho chung</label>
+              <textarea id="adminJsonInput" rows="5" placeholder='[{"hanzi":"朋友","pinyin":"péngyou","pos":"Danh từ","level":"Sơ cấp 1","topic":"Con người","meaningVi":"bạn bè","exampleZh":"他是我的好朋友。","examplePinyin":"Tā shì wǒ de hǎo péngyou.","exampleVi":"Anh ấy là bạn tốt của tôi."}]'></textarea>
+            </div>
+            <button class="btn-success" onclick="adminPushCatalog()">🚀 Đẩy vào kho từ chung</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 style="margin-bottom:6px;">🔌 Gợi ý nâng cấp đồng bộ đa thiết bị (Supabase / Firebase)</h3>
+        <p class="muted">Trong code <code>index.html</code> này đã tách sẵn hằng số <code>CLOUD_CONFIG</code>. Khi bạn deploy lên GitHub Pages / Netlify, chỉ cần tạo 2 bảng: <code>vocab_catalog</code> (máy chủ ghi, học viên đọc) và <code>user_progress</code> (mỗi <code>user_id</code> một bản ghi riêng).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT WORD MODAL -->
+  <div class="modal-backdrop" id="wordModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="modalTitle">Thêm từ vựng mới</h3>
+        <button class="btn-sm" onclick="closeWordModal()">✕</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Chữ Hán *</label>
+          <input id="wHanzi" type="text" required placeholder="VD: 护照" />
+        </div>
+        <div class="form-group">
+          <label>Pinyin *</label>
+          <input id="wPinyin" type="text" required placeholder="VD: hùzhào" />
+        </div>
+        <div class="form-group">
+          <label>Nghĩa tiếng Việt *</label>
+          <input id="wMeaning" type="text" required placeholder="VD: hộ chiếu" />
+        </div>
+        <div class="form-group">
+          <label>Loại từ</label>
+          <input id="wPos" type="text" placeholder="Danh từ / Động từ / Tính từ" />
+        </div>
+        <div class="form-group">
+          <label>Cấp độ</label>
+          <select id="wLevel">
+            <option>Sơ cấp 1</option>
+            <option>Sơ cấp 2</option>
+            <option>Sơ cấp 3</option>
+            <option>Sơ cấp 4</option>
+            <option>Trung cấp 1</option>
+            <option>Trung cấp 2</option>
+            <option>Tự thêm</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Chủ đề</label>
+          <input id="wTopic" type="text" placeholder="VD: Du lịch, Công việc, Ẩm thực..." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Ví dụ tiếng Trung</label>
+        <input id="wExZh" type="text" placeholder="VD: 请带好你的护照。" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Pinyin ví dụ</label>
+          <input id="wExPy" type="text" placeholder="Qǐng dài hǎo nǐ de hùzhào." />
+        </div>
+        <div class="form-group">
+          <label>Nghĩa ví dụ</label>
+          <input id="wExVi" type="text" placeholder="Vui lòng mang theo hộ chiếu." />
+        </div>
+      </div>
+
+      <!-- MULTI-SOURCE IMPORT -->
+      <div style="background:var(--surface-2); padding:12px; border-radius:12px; margin:10px 0;">
+        <strong style="font-size:0.86rem;">Thêm hình ảnh / nhập nhanh từ file & camera:</strong>
+        <div class="form-group" style="margin-top:8px;">
+          <label>Link hình ảnh minh họa</label>
+          <input id="wImgUrl" type="url" placeholder="https://..." />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+            🖼️ Chọn file ảnh
+            <input type="file" accept="image/*" style="display:none;" onchange="handleImageFile(event)" />
+          </label>
+          <button type="button" class="btn-sm" onclick="toggleCamera()">📸 Chụp ảnh</button>
+          <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+            📄 Nhập file JSON/CSV
+            <input type="file" accept=".json,.csv" style="display:none;" onchange="handleBulkFileImport(event)" />
+          </label>
+        </div>
+        <div id="cameraBox" style="display:none; margin-top:10px;">
+          <video id="cameraVideo" autoplay playsinline style="width:100%; max-height:220px; border-radius:10px; background:#000;"></video>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <button type="button" class="btn-sm btn-primary" onclick="capturePhoto()">Chụp & gắn ảnh</button>
+            <button type="button" class="btn-sm" onclick="stopCamera()">Đóng camera</button>
+          </div>
+        </div>
+        <img id="wImgPreview" style="display:none; max-height:110px; border-radius:8px; margin-top:8px;" alt="preview" />
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button onclick="closeWordModal()">Hủy</button>
+        <button class="btn-primary" onclick="saveWord()">💾 Lưu từ vựng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== CLOUD CONFIG (Tùy chọn nối máy chủ thật khi deploy) ======
+    const CLOUD_CONFIG = {
+      enabled: false,
+      supabaseUrl: "",
+      supabaseAnonKey: ""
+    };
+
+    // ====== STORAGE KEYS ======
+    const KEYS = {
+      users: "hn_studio_users_v1",
+      session: "hn_studio_session_v1",
+      catalog: "hn_studio_shared_catalog_v1",
+      theme: "hn_studio_theme_v1"
+    };
+    const progressKey = (u) => `hn_studio_progress_${u}_v1`;
+    const customWordsKey = (u) => `hn_studio_custom_${u}_v1`;
+
+    // ====== KHO TỪ VỰNG MẪU (TRÍCH TỪ SƠ CẤP 1–4 & TRUNG CẤP 1–2) ======
+    const INITIAL_CATALOG = [
+      { id: "sc1-1", hanzi: "咖啡", pinyin: "kāfēi", pos: "Danh từ", level: "Sơ cấp 1", topic: "Ẩm thực", meaningVi: "cà phê", exampleZh: "我每天早上喝一杯咖啡。", examplePinyin: "Wǒ měitiān zǎoshang hē yì bēi kāfēi.", exampleVi: "Mỗi sáng tôi uống một ly cà phê." },
+      { id: "sc1-2", hanzi: "地铁", pinyin: "dìtiě", pos: "Danh từ", level: "Sơ cấp 1", topic: "Giao thông", meaningVi: "tàu điện ngầm", exampleZh: "我们坐地铁去大学吧。", examplePinyin: "Wǒmen zuò dìtiě qù dàxué ba.", exampleVi: "Chúng ta đi tàu điện ngầm đến trường đại học nhé." },
+      { id: "sc1-3", hanzi: "便宜", pinyin: "piányi", pos: "Tính từ", level: "Sơ cấp 1", topic: "Mua sắm", meaningVi: "rẻ", exampleZh: "这个苹果很便宜。", examplePinyin: "Zhège píngguǒ hěn piányi.", exampleVi: "Quả táo này rất rẻ." },
+      { id: "sc1-4", hanzi: "出租车", pinyin: "chūzūchē", pos: "Danh từ", level: "Sơ cấp 1", topic: "Giao thông", meaningVi: "xe taxi", exampleZh: "下雨了，我们坐出租车回家。", examplePinyin: "Xiàyǔ le, wǒmen zuò chūzūchē huí jiā.", exampleVi: "Trời mưa rồi, chúng ta bắt taxi về nhà." },
+      { id: "sc1-5", hanzi: "电影院", pinyin: "diànyǐngyuàn", pos: "Danh từ", level: "Sơ cấp 1", topic: "Địa điểm", meaningVi: "rạp chiếu phim", exampleZh: "电影院在超市对面。", examplePinyin: "Diànyǐngyuàn zài chāoshì duìmiàn.", exampleVi: "Rạp chiếu phim ở đối diện siêu thị." },
+      { id: "sc2-1", hanzi: "图书馆", pinyin: "túshūguǎn", pos: "Danh từ", level: "Sơ cấp 2", topic: "Địa điểm", meaningVi: "thư viện", exampleZh: "我常和朋友去图书馆看书。", examplePinyin: "Wǒ cháng hé péngyou qù túshūguǎn kànshū.", exampleVi: "Tôi thường cùng bạn đến thư viện đọc sách." },
+      { id: "sc2-2", hanzi: "打算", pinyin: "dǎsuàn", pos: "Động từ", level: "Sơ cấp 2", topic: "Đời sống", meaningVi: "dự định", exampleZh: "周末你打算去哪儿玩？", examplePinyin: "Zhōumò nǐ dǎsuàn qù nǎr wán?", exampleVi: "Cuối tuần bạn dự định đi đâu chơi?" },
+      { id: "sc2-3", hanzi: "博物馆", pinyin: "bówùguǎn", pos: "Danh từ", level: "Sơ cấp 2", topic: "Du lịch", meaningVi: "bảo tàng", exampleZh: "明天我们去参观博物馆。", examplePinyin: "Míngtiān wǒmen qù cānguān bówùguǎn.", exampleVi: "Ngày mai chúng tôi đi tham quan bảo tàng." },
+      { id: "sc2-4", hanzi: "风景", pinyin: "fēngjǐng", pos: "Danh từ", level: "Sơ cấp 2", topic: "Du lịch", meaningVi: "phong cảnh", exampleZh: "这里的风景真美！", examplePinyin: "Zhèlǐ de fēngjǐng zhēn měi!", exampleVi: "Phong cảnh ở đây thật đẹp!" },
+      { id: "sc3-1", hanzi: "预约", pinyin: "yùyuē", pos: "Động từ", level: "Sơ cấp 3", topic: "Đời sống", meaningVi: "đặt hẹn", exampleZh: "看病前需要先预约。", examplePinyin: "Kànbìng qián xūyào xiān yùyuē.", exampleVi: "Trước khi đi khám bệnh cần đặt hẹn trước." },
+      { id: "sc3-2", hanzi: "环境", pinyin: "huánjìng", pos: "Danh từ", level: "Sơ cấp 3", topic: "Đời sống", meaningVi: "môi trường", exampleZh: "学校的环境很安静。", examplePinyin: "Xuéxiào de huánjìng hěn ānjìng.", exampleVi: "Môi trường ở trường học rất yên tĩnh." },
+      { id: "sc3-3", hanzi: "紧张", pinyin: "jǐnzhāng", pos: "Tính từ", level: "Sơ cấp 3", topic: "Tâm lý", meaningVi: "căng thẳng, hồi hộp", exampleZh: "第一次演讲我有点儿紧张。", examplePinyin: "Dì yī cì yǎnjiǎng wǒ yǒudiǎnr jǐnzhāng.", exampleVi: "Lần đầu thuyết trình tôi hơi hồi hộp." },
+      { id: "sc4-1", hanzi: "护照", pinyin: "hùzhào", pos: "Danh từ", level: "Sơ cấp 4", topic: "Du lịch", meaningVi: "hộ chiếu", exampleZh: "出国旅行一定要带好护照。", examplePinyin: "Chūguó lǚxíng yídìng yào dài hǎo hùzhào.", exampleVi: "Đi du lịch nước ngoài nhất định phải mang kỹ hộ chiếu." },
+      { id: "sc4-2", hanzi: "登机牌", pinyin: "dēngjīpái", pos: "Danh từ", level: "Sơ cấp 4", topic: "Du lịch", meaningVi: "thẻ lên máy bay", exampleZh: "请出示您的登机牌。", examplePinyin: "Qǐng chūshì nín de dēngjīpái.", exampleVi: "Vui lòng xuất trình thẻ lên máy bay của bạn." },
+      { id: "sc4-3", hanzi: "合同", pinyin: "hétong", pos: "Danh từ", level: "Sơ cấp 4", topic: "Công việc", meaningVi: "hợp đồng", exampleZh: "请仔细看一下这份合同。", examplePinyin: "Qǐng zǐxì kàn yíxià zhè fèn hétong.", exampleVi: "Xin hãy xem kỹ bản hợp đồng này." },
+      { id: "tc1-1", hanzi: "安排", pinyin: "ānpái", pos: "Động từ", level: "Trung cấp 1", topic: "Công việc", meaningVi: "sắp xếp", exampleZh: "请你安排一下明天的会议。", examplePinyin: "Qǐng nǐ ānpái yíxià míngtiān de huìyì.", exampleVi: "Nhờ bạn sắp xếp cuộc họp ngày mai." },
+      { id: "tc1-2", hanzi: "导航", pinyin: "dǎoháng", pos: "Danh từ/Động từ", level: "Trung cấp 1", topic: "Công nghệ", meaningVi: "định vị, dẫn đường", exampleZh: "打开导航就不会迷路了。", examplePinyin: "Dǎkāi dǎoháng jiù búhuì mílù le.", exampleVi: "Mở định vị lên là sẽ không bị lạc đường nữa." },
+      { id: "tc1-3", hanzi: "美食", pinyin: "měishí", pos: "Danh từ", level: "Trung cấp 1", topic: "Ẩm thực", meaningVi: "món ngon, ẩm thực", exampleZh: "我想品尝当地的美食。", examplePinyin: "Wǒ xiǎng pǐncháng dāngdì de měishí.", exampleVi: "Tôi muốn nếm thử ẩm thực địa phương." },
+      { id: "tc2-1", hanzi: "体验", pinyin: "tǐyàn", pos: "Động từ", level: "Trung cấp 2", topic: "Văn hóa", meaningVi: "trải nghiệm", exampleZh: "我想体验一下中国茶文化。", examplePinyin: "Wǒ xiǎng tǐyàn yíxià Zhōngguó chá wénhuà.", exampleVi: "Tôi muốn trải nghiệm văn hóa trà Trung Quốc." },
+      { id: "tc2-2", hanzi: "锻炼", pinyin: "duànliàn", pos: "Động từ", level: "Trung cấp 2", topic: "Sức khỏe", meaningVi: "rèn luyện, tập thể dục", exampleZh: "她每天下午都去跑步锻炼。", examplePinyin: "Tā měitiān xiàwǔ dōu qù pǎobù duànliàn.", exampleVi: "Mỗi chiều cô ấy đều đi chạy bộ rèn luyện sức khỏe." },
+      { id: "tc2-3", hanzi: "差异", pinyin: "chāyì", pos: "Danh từ", level: "Trung cấp 2", topic: "Xã hội", meaningVi: "sự khác biệt", exampleZh: "不同国家之间存在文化差异。", examplePinyin: "Bùtóng guójiā zhījiān cúnzài wénhuà chāyì.", exampleVi: "Giữa các quốc gia khác nhau tồn tại sự khác biệt văn hóa." }
+    ];
+
+    const READING_PASSAGES = [
+      {
+        zh: "今天天气很好，我打算上午去图书馆借两本中文书，下午和朋友一起坐地铁去市中心的咖啡馆聊天。晚上我们还要去电影院看一部新电影。",
+        py: "Jīntiān tiānqì hěn hǎo, wǒ dǎsuàn shàngwǔ qù túshūguǎn jiè liǎng běn Zhōngwén shū, xiàwǔ hé péngyou yìqǐ zuò dìtiě qù shìzhōngxīn de kāfēiguǎn liáotiān. Wǎnshang wǒmen hái yào qù diànyǐngyuàn kàn yí bù xīn diànyǐng.",
+        vi: "Hôm nay thời tiết rất đẹp, tôi dự định buổi sáng đến thư viện mượn hai cuốn sách tiếng Trung, buổi chiều cùng bạn đi tàu điện ngầm đến quán cà phê trung tâm thành phố trò chuyện. Buổi tối chúng tôi còn đi rạp xem một bộ phim mới.",
+        q: "Buổi chiều nhân vật chính đi đâu bằng tàu điện ngầm?",
+        options: ["Thư viện", "Quán cà phê ở trung tâm thành phố", "Sân bay", "Bảo tàng"],
+        ans: 1,
+        tfStatement: "Buổi sáng nhân vật chính dự định đi xem phim mới.",
+        tfAns: false
+      },
+      {
+        zh: "出国旅行前，我们必须检查好护照和机票，并提前在网上预约机场接送。如果担心迷路，打开手机导航就非常方便。",
+        py: "Chūguó lǚxíng qián, wǒmen bìxū jiǎnchá hǎo hùzhào hé jīpiào, bìng tíqián zài wǎngshàng yùyuē jīchǎng jiēsòng. Rúguǒ dānxīn mílù, dǎkāi shǒujī dǎoháng jiù fēicháng fāngbiàn.",
+        vi: "Trước khi du lịch nước ngoài, chúng ta bắt buộc phải kiểm tra kỹ hộ chiếu và vé máy bay, đồng thời đặt hẹn trước trên mạng dịch vụ đưa đón sân bay. Nếu lo bị lạc đường, mở định vị điện thoại lên là rất tiện lợi.",
+        q: "Theo đoạn văn, nên làm gì nếu sợ bị lạc đường?",
+        options: ["Mua bản đồ giấy", "Mở định vị (导航) trên điện thoại", "Gọi điện cho cảnh sát", "Ở lại khách sạn"],
+        ans: 1,
+        tfStatement: "Trước khi ra nước ngoài cần kiểm tra kỹ hộ chiếu và vé máy bay.",
+        tfAns: true
+      }
+    ];
+
+    const PARAGRAPH_ORDER_SETS = [
+      {
+        title: "Một ngày đi học và rèn luyện",
+        sentences: [
+          "早上我坐地铁去学校上课。",
+          "中午在食堂吃饭后，我去图书馆复习生词。",
+          "下午四点，我去公园跑步锻炼身体。"
+        ]
+      },
+      {
+        title: "Chuẩn bị đi du lịch",
+        sentences: [
+          "首先，我把护照和登机牌放进包里。",
+          "然后，我叫了一辆出租车去机场。",
+          "到了目的地以后，我打开导航找酒店。"
+        ]
+      }
+    ];
+
+    const PRACTICE_MODES = [
+      { id: "mcq", label: "1. Trắc nghiệm 4 đáp án" },
+      { id: "word_order", label: "2. Sắp xếp câu" },
+      { id: "fill_blank", label: "3. Điền từ còn thiếu" },
+      { id: "zh_to_vi", label: "4. Dịch Trung → Việt" },
+      { id: "vi_to_zh", label: "5. Dịch Việt → Trung" },
+      { id: "position_find", label: "6. Tìm vị trí từ gợi ý" },
+      { id: "para_order", label: "7. Sắp xếp đoạn văn" },
+      { id: "reading_mcq", label: "8. Đọc hiểu chọn đáp án" },
+      { id: "make_sentence", label: "9. Đặt câu với từ cho sẵn" },
+      { id: "reading_tf", label: "10. Đọc phán đoán Đúng/Sai" },
+      { id: "write_para", label: "11. Viết đoạn văn" },
+      { id: "typing", label: "12. Gõ lại từ" }
+    ];
+
+    // ====== STATE ======
+    let currentUser = null;
+    let authMode = "login";
+    let fcQueue = [];
+    let fcIndex = 0;
+    let editingWordId = null;
+    let currentPracticeMode = "mcq";
+    let currentQuestionState = null;
+    let cameraStream = null;
+    let tempImageData = "";
+
+    // ====== SIMPLE HASH (demo client-side) ======
+    function simpleHash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h) + str.charCodeAt(i);
+      return (h >>> 0).toString(16);
+    }
+
+    // ====== INIT USERS & CATALOG ======
+    function ensureSeedData() {
+      if (!localStorage.getItem(KEYS.users)) {
+        const defaultUsers = [
+          { username: "hocvien", passwordHash: simpleHash("123456"), role: "learner" },
+          { username: "admin", passwordHash: simpleHash("admin123"), role: "admin" }
+        ];
+        localStorage.setItem(KEYS.users, JSON.stringify(defaultUsers));
+      }
+      if (!localStorage.getItem(KEYS.catalog)) {
+        localStorage.setItem(KEYS.catalog, JSON.stringify(INITIAL_CATALOG));
+      }
+    }
+
+    function getSharedCatalog() {
+      return JSON.parse(localStorage.getItem(KEYS.catalog) || "[]");
+    }
+
+    function getUserCustomWords() {
+      if (!currentUser) return [];
+      return JSON.parse(localStorage.getItem(customWordsKey(currentUser.username)) || "[]");
+    }
+
+    function getAllWords() {
+      const shared = getSharedCatalog().map(w => ({ ...w, source: "server" }));
+      const mine = getUserCustomWords().map(w => ({ ...w, source: "local" }));
+      return [...shared, ...mine];
+    }
+
+    function getUserProgress() {
+      if (!currentUser) return { srs: {}, streak: 0, correct: 0, total: 0 };
+      const raw = localStorage.getItem(progressKey(currentUser.username));
+      return raw ? JSON.parse(raw) : { srs: {}, streak: 0, correct: 0, total: 0 };
+    }
+
+    function saveUserProgress(p) {
+      if (!currentUser) return;
+      localStorage.setItem(progressKey(currentUser.username), JSON.stringify(p));
+      updateHeaderStats();
+    }
+
+    // ====== AUTH ======
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("authRoleGroup").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Đăng nhập" : "Tạo tài khoản";
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById("authUsername").value.trim().toLowerCase();
+      const password = document.getElementById("authPassword").value;
+      const role = document.getElementById("authRole").value;
+      const users = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
+
+      if (authMode === "register") {
+        if (users.some(u => u.username === username)) {
+          alert("Tên tài khoản đã tồn tại!");
+          return;
+        }
+        const newUser = { username, passwordHash: simpleHash(password), role };
+        users.push(newUser);
+        localStorage.setItem(KEYS.users, JSON.stringify(users));
+        loginUser(newUser);
+      } else {
+        const found = users.find(u => u.username === username && u.passwordHash === simpleHash(password));
+        if (!found) {
+          alert("Sai tài khoản hoặc mật khẩu!");
+          return;
+        }
+        loginUser(found);
+      }
+    }
+
+    function loginUser(user) {
+      currentUser = user;
+      localStorage.setItem(KEYS.session, JSON.stringify(user));
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("currentUserLabel").textContent = `${user.username}${user.role === 'admin' ? ' (Admin)' : ''}`;
+      document.getElementById("adminControls").style.display = user.role === "admin" ? "block" : "none";
+      document.getElementById("adminStatusNote").textContent = user.role === "admin"
+        ? "Bạn đang đăng nhập quyền Admin. Từ vựng đẩy vào đây sẽ xuất hiện cho tất cả học viên mà không xóa tiến độ của họ."
+        : "Chỉ tài khoản Admin mới có thể đẩy từ mới vào kho chung cho tất cả người dùng.";
+      refreshFilters();
+      renderFlashcardQueue();
+      renderVocabTable();
+      updateHeaderStats();
+      loadPracticeQuestion();
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem(KEYS.session);
+      document.getElementById("authScreen").classList.remove("hidden");
+    }
+
+    // ====== THEME & TABS ======
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem(KEYS.theme, next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        const target = ["flashcard", "practice", "vocab", "server"][i];
+        b.classList.toggle("active", target === id);
+      });
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(`tab-${id}`).classList.add("active");
+    }
+
+    // ====== HEADER STATS ======
+    function updateHeaderStats() {
+      const p = getUserProgress();
+      const acc = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0;
+      const now = Date.now();
+      const words = getAllWords();
+      const dueCount = words.filter(w => {
+        const rec = p.srs[w.id];
+        return !rec || rec.due <= now;
+      }).length;
+      document.getElementById("statStreak").textContent = p.streak || 0;
+      document.getElementById("statAcc").textContent = `${acc}%`;
+      document.getElementById("statDue").textContent = dueCount;
+    }
+
+    // ====== FILTERS ======
+    function refreshFilters() {
+      const words = getAllWords();
+      const levels = [...new Set(words.map(w => w.level).filter(Boolean))];
+      const topics = [...new Set(words.map(w => w.topic).filter(Boolean))];
+      const fill = (id, items, label) => {
+        const el = document.getElementById(id);
+        const cur = el.value;
+        el.innerHTML = `<option value="all">${label}</option>` + items.map(x => `<option value="${x}">${x}</option>`).join("");
+        if (items.includes(cur)) el.value = cur;
+      };
+      fill("fcFilterLevel", levels, "Tất cả cấp độ");
+      fill("vocabLevelFilter", levels, "Tất cả cấp độ");
+      fill("fcFilterTopic", topics, "Tất cả chủ đề");
+      fill("vocabTopicFilter", topics, "Tất cả chủ đề");
+    }
+
+    // ====== FLASHCARD 3D + SRS ======
+    function renderFlashcardQueue() {
+      const lv = document.getElementById("fcFilterLevel").value;
+      const tp = document.getElementById("fcFilterTopic").value;
+      const p = getUserProgress();
+      const now = Date.now();
+
+      fcQueue = getAllWords().filter(w => (lv === "all" || w.level === lv) && (tp === "all" || w.topic === tp));
+      // Đẩy từ Quên/Khó/Đến hạn lên trước
+      fcQueue.sort((a, b) => {
+        const ra = p.srs[a.id] || { due: 0, lastLabel: "new" };
+        const rb = p.srs[b.id] || { due: 0, lastLabel: "new" };
+        const prio = (r) => r.lastLabel === "again" ? 0 : (r.lastLabel === "hard" ? 1 : (r.due <= now ? 2 : 3));
+        return prio(ra) - prio(rb) || ra.due - rb.due;
+      });
+      fcIndex = 0;
+      renderCurrentCard();
+    }
+
+    function renderCurrentCard() {
+      const cardEl = document.getElementById("flashcardEl");
+      cardEl.classList.remove("flipped");
+      if (fcQueue.length === 0) {
+        document.getElementById("fcHanzi").textContent = "Trống";
+        document.getElementById("fcPinyin").textContent = "Không có từ phù hợp";
+        document.getElementById("fcIndexLabel").textContent = "0 / 0";
+        return;
+      }
+      const w = fcQueue[fcIndex];
+      const p = getUserProgress();
+      const rec = p.srs[w.id];
+      document.getElementById("fcLevelBadge").textContent = w.level || "Tự thêm";
+      document.getElementById("fcTopicBadge").textContent = w.topic || "Chung";
+      document.getElementById("fcIndexLabel").textContent = `${fcIndex + 1} / ${fcQueue.length}`;
+      document.getElementById("fcHanzi").textContent = w.hanzi;
+      document.getElementById("fcPinyin").textContent = w.pinyin;
+      document.getElementById("fcPos").textContent = w.pos || "-";
+      document.getElementById("fcPosBack").textContent = w.pos || "";
+      document.getElementById("fcMeaning").textContent = w.meaningVi;
+      document.getElementById("fcExZh").textContent = w.exampleZh || "Chưa có ví dụ.";
+      document.getElementById("fcExPy").textContent = w.examplePinyin || "";
+      document.getElementById("fcExVi").textContent = w.exampleVi || "";
+
+      const imgEl = document.getElementById("fcImgFront");
+      if (w.image) { imgEl.src = w.image; imgEl.style.display = "block"; }
+      else { imgEl.style.display = "none"; }
+
+      const statusMap = { again: "Quên (Cần ôn)", hard: "Khó", good: "Đã nhớ", new: "Mới" };
+      document.getElementById("fcStatusBadge").textContent = statusMap[rec?.lastLabel || "new"];
+    }
+
+    function flipCard() { document.getElementById("flashcardEl").classList.toggle("flipped"); }
+    function nextCard() { if (fcQueue.length) { fcIndex = (fcIndex + 1) % fcQueue.length; renderCurrentCard(); } }
+    function prevCard() { if (fcQueue.length) { fcIndex = (fcIndex - 1 + fcQueue.length) % fcQueue.length; renderCurrentCard(); } }
+    function shuffleQueue() { fcQueue.sort(() => Math.random() - 0.5); fcIndex = 0; renderCurrentCard(); }
+
+    function gradeSRS(label) {
+      if (!fcQueue.length) return;
+      const w = fcQueue[fcIndex];
+      const p = getUserProgress();
+      const now = Date.now();
+      const prev = p.srs[w.id] || { interval: 0, reps: 0 };
+      let intervalDays = 0;
+      if (label === "again") intervalDays = 0;
+      else if (label === "hard") intervalDays = Math.max(0.2, prev.interval * 0.8 || 0.5);
+      else intervalDays = prev.interval ? prev.interval * 2 : 2;
+
+      p.srs[w.id] = {
+        lastLabel: label,
+        interval: intervalDays,
+        reps: (prev.reps || 0) + 1,
+        due: now + intervalDays * 86400000
+      };
+      p.total += 1;
+      if (label === "good") { p.correct += 1; p.streak += 1; }
+      else if (label === "again") { p.streak = 0; }
+      saveUserProgress(p);
+
+      // Nếu Quên/Khó, đẩy lại gần đầu hàng đợi
+      if (label === "again" && fcQueue.length > 2) {
+        const [item] = fcQueue.splice(fcIndex, 1);
+        fcQueue.splice(Math.min(fcIndex + 2, fcQueue.length), 0, item);
+        renderCurrentCard();
+      } else {
+        nextCard();
+      }
+    }
+
+    // ====== SPEECH ======
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt này không hỗ trợ Web Speech API.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-CN";
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+    function speakCurrentWord() { if (fcQueue[fcIndex]) speakText(fcQueue[fcIndex].hanzi); }
+    function speakExample() { if (fcQueue[fcIndex]?.exampleZh) speakText(fcQueue[fcIndex].exampleZh); }
+
+    // ====== PRACTICE MODES ======
+    function recordPracticeResult(ok, msg) {
+      const p = getUserProgress();
+      p.total += 1;
+      if (ok) { p.correct += 1; p.streak += 1; } else { p.streak = 0; }
+      saveUserProgress(p);
+      document.getElementById("practiceFeedback").innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${msg}</div>`;
+    }
+
+    function renderModeButtons() {
+      document.getElementById("modeGrid").innerHTML = PRACTICE_MODES.map(m =>
+        `<button class="mode-btn ${m.id === currentPracticeMode ? 'active' : ''}" onclick="selectPracticeMode('${m.id}')">${m.label}</button>`
+      ).join("");
+    }
+
+    function selectPracticeMode(id) {
+      currentPracticeMode = id;
+      renderModeButtons();
+      loadPracticeQuestion();
+    }
+
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function loadPracticeQuestion() {
+      const words = getAllWords();
+      const titleObj = PRACTICE_MODES.find(m => m.id === currentPracticeMode);
+      document.getElementById("practiceTitle").textContent = titleObj.label;
+      document.getElementById("practiceFeedback").innerHTML = "";
+      const body = document.getElementById("practiceBody");
+      if (!words.length) { body.innerHTML = "<p>Hãy thêm từ vựng trước.</p>"; return; }
+
+      const w = pickRandom(words);
+      const others = words.filter(x => x.id !== w.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [w, ...others].sort(() => Math.random() - 0.5);
+
+      if (currentPracticeMode === "mcq") {
+        body.innerHTML = `
+          <div style="font-size:2.4rem; font-weight:700;" class="hanzi-font">${w.hanzi}</div>
+          <div class="muted" style="margin-bottom:14px;">${w.pinyin} <button class="btn-sm" onclick="speakText('${w.hanzi}')">🔊</button></div>
+          ${options.map(o => `<button class="quiz-option" onclick="checkMcq(this, '${o.id}', '${w.id}', '${w.meaningVi}')">${o.meaningVi}</button>`).join("")}
+        `;
+      } else if (currentPracticeMode === "word_order") {
+        const sent = w.exampleZh || "我们每天去图书馆学习。";
+        const tokens = sent.replace(/[。！？]/g, "").split("").filter(c => c.trim());
+        const chunks = [];
+        for (let i = 0; i < tokens.length; i += Math.min(2, Math.max(1, Math.floor(tokens.length / 4)))) {
+          chunks.push(tokens.slice(i, i + 2).join(""));
+        }
+        const shuffled = [...chunks].sort(() => Math.random() - 0.5);
+        currentQuestionState = { target: chunks.join(""), picked: [], pool: shuffled };
+        renderTokenBuilder(w.exampleVi || "Sắp xếp câu đúng ngữ pháp");
+      } else if (currentPracticeMode === "fill_blank") {
+        const sent = (w.exampleZh && w.exampleZh.includes(w.hanzi))
+          ? w.exampleZh.replace(w.hanzi, " ______ ")
+          : `我非常喜欢 ______ 。`;
+        body.innerHTML = `
+          <p class="muted">Chọn từ thích hợp điền vào chỗ trống:</p>
+          <div class="hanzi-font" style="font-size:1.5rem; margin:10px 0 14px;">${sent}</div>
+          <div class="muted" style="margin-bottom:12px;">Gợi ý nghĩa: ${w.exampleVi || w.meaningVi}</div>
+          ${options.map(o => `<button class="quiz-option hanzi-font" onclick="checkMcq(this, '${o.id}', '${w.id}', '${w.hanzi} (${w.pinyin})')">${o.hanzi} (${o.pinyin})</button>`).join("")}
+        `;
+      } else if (currentPracticeMode === "zh_to_vi") {
+        body.innerHTML = `
+          <div class="hanzi-font" style="font-size:1.6rem; font-weight:700; margin-bottom:6px;">${w.exampleZh || w.hanzi}</div>
+          <div class="muted" style="margin-bottom:12px;">${w.examplePinyin || w.pinyin}</div>
+          <textarea id="transInput" rows="2" placeholder="Nhập bản dịch tiếng Việt..."></textarea>
+          <button class="btn-primary" style="margin-top:10px;" onclick="checkTranslation('${(w.exampleVi || w.meaningVi).replace(/'/g, "")}')">Kiểm tra</button>
+        `;
+      } else if (currentPracticeMode === "vi_to_zh") {
+        body.innerHTML = `
+          <div style="font-size:1.25rem; font-weight:700; margin-bottom:12px;">${w.exampleVi || w.meaningVi}</div>
+          <input id="transInput" type="text" class="hanzi-font" placeholder="Nhập tiếng Trung..." />
+          <button class="btn-primary" style="margin-top:10px;" onclick="checkTranslation('${(w.exampleZh || w.hanzi).replace(/'/g, "")}')">Kiểm tra</button>
+        `;
+      } else if (currentPracticeMode === "position_find") {
+        const sent = (w.exampleZh && w.exampleZh.includes(w.hanzi)) ? w.exampleZh : `我昨天去${w.hanzi}了。`;
+        const parts = sent.split(w.hanzi);
+        const marked = parts.length >= 2 ? `[A] ${parts[0]} [B] ${parts[1]} [C]` : `[A] ${sent} [B]`;
+        body.innerHTML = `
+          <p class="muted">Từ gợi ý: <strong class="hanzi-font" style="color:var(--primary); font-size:1.2rem;">${w.hanzi}</strong> (${w.pinyin} — ${w.meaningVi})</p>
+          <div class="hanzi-font" style="font-size:1.4rem; margin:12px 0;">${marked}</div>
+          <div style="display:flex; gap:8px;">
+            ${["A", "B", "C"].map(pos => `<button onclick="checkPosition('${pos}', 'B')">Vị trí [${pos}]</button>`).join("")}
+          </div>
+        `;
+      } else if (currentPracticeMode === "para_order") {
+        const set = pickRandom(PARAGRAPH_ORDER_SETS);
+        const shuffled = set.sentences.map((s, idx) => ({ s, idx })).sort(() => Math.random() - 0.5);
+        currentQuestionState = { set, picked: [], pool: shuffled };
+        renderParaOrder();
+      } else if (currentPracticeMode === "reading_mcq") {
+        const p = pickRandom(READING_PASSAGES);
+        body.innerHTML = `
+          <div class="fc-example" style="margin-bottom:14px;">
+            <div class="hanzi-font" style="font-size:1.15rem;">${p.zh}</div>
+            <div class="muted" style="margin-top:6px;">${p.py}</div>
+          </div>
+          <p style="font-weight:700; margin-bottom:10px;">${p.q}</p>
+          ${p.options.map((op, i) => `<button class="quiz-option" onclick="checkMcq(this, '${i}', '${p.ans}', '${p.options[p.ans]}')">${op}</button>`).join("")}
+        `;
+      } else if (currentPracticeMode === "make_sentence") {
+        body.innerHTML = `
+          <p class="muted">Hãy đặt 1 câu tiếng Trung có chứa từ sau:</p>
+          <div class="hanzi-font" style="font-size:2rem; font-weight:700; margin:8px 0;">${w.hanzi} <span class="muted" style="font-size:1rem;">(${w.pinyin} — ${w.meaningVi})</span></div>
+          <textarea id="freeInput" rows="3" class="hanzi-font" placeholder="Viết câu của bạn..."></textarea>
+          <button class="btn-primary" style="margin-top:10px;" onclick="checkContains('${w.hanzi}', '${(w.exampleZh || "").replace(/'/g, "")}')">Kiểm tra & xem gợi ý</button>
+        `;
+      } else if (currentPracticeMode === "reading_tf") {
+        const p = pickRandom(READING_PASSAGES);
+        body.innerHTML = `
+          <div class="fc-example" style="margin-bottom:14px;">
+            <div class="hanzi-font" style="font-size:1.15rem;">${p.zh}</div>
+          </div>
+          <p style="font-weight:700; margin-bottom:12px;">Phán đoán: "${p.tfStatement}"</p>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-success" onclick="checkTF(true, ${p.tfAns})">✅ Đúng</button>
+            <button class="btn-danger" onclick="checkTF(false, ${p.tfAns})">❌ Sai</button>
+          </div>
+        `;
+      } else if (currentPracticeMode === "write_para") {
+        const kws = words.slice(0, 3).map(x => x.hanzi);
+        body.innerHTML = `
+          <p class="muted">Viết một đoạn văn ngắn (2–4 câu) có dùng ít nhất 2 trong các từ sau:</p>
+          <div style="display:flex; gap:8px; margin:10px 0;">${kws.map(k => `<span class="chip hanzi-font">${k}</span>`).join("")}</div>
+          <textarea id="paraInput" rows="4" class="hanzi-font" placeholder="Viết đoạn văn tiếng Trung..."></textarea>
+          <button class="btn-primary" style="margin-top:10px;" onclick='checkParagraph(${JSON.stringify(kws)})'>Chấm từ khóa</button>
+        `;
+      } else if (currentPracticeMode === "typing") {
+        body.innerHTML = `
+          <p class="muted">Nghe hoặc xem nghĩa, sau đó gõ lại chính xác chữ Hán:</p>
+          <div style="font-size:1.4rem; font-weight:800; margin:10px 0;">${w.meaningVi}</div>
+          <div class="muted" style="margin-bottom:10px;">Pinyin: ${w.pinyin} <button class="btn-sm" onclick="speakText('${w.hanzi}')">🔊</button></div>
+          <input id="typeInput" type="text" class="hanzi-font" placeholder="Gõ chữ Hán..." />
+          <button class="btn-primary" style="margin-top:10px;" onclick="checkTyping('${w.hanzi}')">Kiểm tra</button>
+        `;
+      }
+    }
+
+    function checkMcq(btn, picked, ans, rightText) {
+      const ok = String(picked) === String(ans);
+      btn.classList.add(ok ? "correct" : "wrong");
+      recordPracticeResult(ok, ok ? "✅ Chính xác!" : `❌ Chưa đúng. Đáp án đúng: ${rightText}`);
+    }
+
+    function renderTokenBuilder(hint) {
+      const st = currentQuestionState;
+      document.getElementById("practiceBody").innerHTML = `
+        <p class="muted">Gợi ý nghĩa: <strong>${hint}</strong></p>
+        <div class="chip-area" id="pickedArea">${st.picked.map((t, i) => `<span class="chip hanzi-font" onclick="unpickToken(${i})">${t}</span>`).join("") || '<span class="muted">Nhấn vào các mảnh bên dưới để ghép câu...</span>'}</div>
+        <div class="chip-area">${st.pool.map((t, i) => `<span class="chip hanzi-font" onclick="pickToken(${i})">${t}</span>`).join("")}</div>
+        <button class="btn-primary" onclick="checkTokenOrder()">Kiểm tra câu</button>
+      `;
+    }
+    function pickToken(i) { const st = currentQuestionState; st.picked.push(st.pool.splice(i, 1)[0]); renderTokenBuilder("Sắp xếp đúng trật tự"); }
+    function unpickToken(i) { const st = currentQuestionState; st.pool.push(st.picked.splice(i, 1)[0]); renderTokenBuilder("Sắp xếp đúng trật tự"); }
+    function checkTokenOrder() {
+      const st = currentQuestionState;
+      const ok = st.picked.join("") === st.target;
+      recordPracticeResult(ok, ok ? "✅ Chính xác!" : `❌ Chưa đúng. Đáp án gợi ý: ${st.target}`);
+    }
+
+    function renderParaOrder() {
+      const st = currentQuestionState;
+      document.getElementById("practiceBody").innerHTML = `
+        <p class="muted">Chủ đề: <strong>${st.set.title}</strong> — chọn câu theo thứ tự logic:</p>
+        <div class="chip-area" style="flex-direction:column; align-items:stretch;">
+          ${st.picked.map((o, i) => `<button class="quiz-option hanzi-font" onclick="unpickPara(${i})">${i+1}. ${o.s}</button>`).join("") || '<span class="muted">Chưa chọn câu nào</span>'}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+          ${st.pool.map((o, i) => `<button class="quiz-option hanzi-font" onclick="pickPara(${i})">${o.s}</button>`).join("")}
+        </div>
+        <button class="btn-primary" onclick="checkParaOrder()">Kiểm tra thứ tự</button>
+      `;
+    }
+    function pickPara(i) { const st = currentQuestionState; st.picked.push(st.pool.splice(i, 1)[0]); renderParaOrder(); }
+    function unpickPara(i) { const st = currentQuestionState; st.pool.push(st.picked.splice(i, 1)[0]); renderParaOrder(); }
+    function checkParaOrder() {
+      const st = currentQuestionState;
+      const ok = st.picked.length === st.set.sentences.length && st.picked.every((o, i) => o.idx === i);
+      recordPracticeResult(ok, ok ? "✅ Thứ tự đoạn văn chính xác!" : `❌ Thứ tự đúng: ${st.set.sentences.join(" → ")}`);
+    }
+
+    function checkTranslation(sample) {
+      const val = document.getElementById("transInput").value.trim();
+      const ok = val.length > 0 && (sample.toLowerCase().includes(val.toLowerCase()) || val.toLowerCase().includes(sample.toLowerCase().slice(0, 3)));
+      recordPracticeResult(ok, `Đáp án tham khảo: <strong>${sample}</strong>`);
+    }
+    function checkPosition(picked, ans) {
+      recordPracticeResult(picked === ans, picked === ans ? "✅ Chính xác! Đây là vị trí tự nhiên nhất." : `❌ Vị trí đúng là [${ans}].`);
+    }
+    function checkContains(word, sample) {
+      const val = document.getElementById("freeInput").value.trim();
+      const ok = val.includes(word) && val.length >= word.length + 2;
+      recordPracticeResult(ok, ok ? `✅ Rất tốt! Bạn đã dùng đúng "${word}". Gợi ý thêm: ${sample}` : `⚠️ Hãy đảm bảo câu có chứa từ "${word}". Gợi ý: ${sample}`);
+    }
+    function checkTF(picked, ans) {
+      recordPracticeResult(picked === ans, picked === ans ? "✅ Phán đoán chính xác!" : `❌ Chưa đúng. Đáp án đúng là: ${ans ? 'Đúng' : 'Sai'}.`);
+    }
+    function checkParagraph(kws) {
+      const val = document.getElementById("paraInput").value.trim();
+      const used = kws.filter(k => val.includes(k));
+      const ok = used.length >= 2 && val.length >= 12;
+      recordPracticeResult(ok, ok ? `✅ Tuyệt vời! Bạn đã dùng ${used.length} từ khóa: ${used.join(", ")}.` : `⚠️ Mới dùng ${used.length} từ (${used.join(", ") || "chưa có"}). Cố gắng dùng ít nhất 2 từ và viết ≥ 12 ký tự.`);
+    }
+    function checkTyping(ans) {
+      const val = document.getElementById("typeInput").value.trim();
+      const ok = val === ans;
+      recordPracticeResult(ok, ok ? "✅ Gõ chính xác!" : `❌ Chưa khớp. Đáp án đúng: ${ans}`);
+    }
+
+    // ====== VOCAB TABLE & CRUD ======
+    function renderVocabTable() {
+      const q = document.getElementById("vocabSearch").value.trim().toLowerCase();
+      const lv = document.getElementById("vocabLevelFilter").value;
+      const tp = document.getElementById("vocabTopicFilter").value;
+      const p = getUserProgress();
+      const list = getAllWords().filter(w => {
+        const hitQ = !q || w.hanzi.includes(q) || w.pinyin.toLowerCase().includes(q) || w.meaningVi.toLowerCase().includes(q);
+        return hitQ && (lv === "all" || w.level === lv) && (tp === "all" || w.topic === tp);
+      });
+      document.getElementById("vocabTableBody").innerHTML = list.map(w => {
+        const rec = p.srs[w.id];
+        const srsText = rec ? (rec.lastLabel === "again" ? "Quên" : rec.lastLabel === "hard" ? "Khó" : "Nhớ") : "Mới";
+        const canEdit = w.source === "local" || currentUser?.role === "admin";
+        return `
+          <tr>
+            <td class="hanzi-font" style="font-size:1.15rem; font-weight:700;">${w.hanzi}</td>
+            <td>${w.pinyin}</td>
+            <td>${w.meaningVi}</td>
+            <td>${w.pos || "-"}</td>
+            <td><span class="badge">${w.level || "-"}</span> <span class="muted">${w.topic || ""}</span></td>
+            <td>${w.source === "server" ? "☁️ Máy chủ" : "👤 Cá nhân"}</td>
+            <td><span class="badge ${srsText === 'Nhớ' ? 'ok' : (srsText === 'Quên' ? 'due' : '')}">${srsText}</span></td>
+            <td>
+              <button class="btn-sm" onclick="speakText('${w.hanzi}')">🔊</button>
+              ${canEdit ? `<button class="btn-sm" onclick="editWord('${w.id}')">✏️</button>
+              <button class="btn-sm btn-danger" onclick="deleteWord('${w.id}', '${w.source}')">🗑️</button>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openWordModal() {
+      editingWordId = null;
+      tempImageData = "";
+      document.getElementById("modalTitle").textContent = "Thêm từ vựng mới";
+      ["wHanzi","wPinyin","wMeaning","wPos","wTopic","wExZh","wExPy","wExVi","wImgUrl"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("wImgPreview").style.display = "none";
+      document.getElementById("wordModal").classList.add("open");
+    }
+    function closeWordModal() { stopCamera(); document.getElementById("wordModal").classList.remove("open"); }
+
+    function editWord(id) {
+      const w = getAllWords().find(x => x.id === id);
+      if (!w) return;
+      editingWordId = id;
+      document.getElementById("modalTitle").textContent = "Sửa từ vựng";
+      document.getElementById("wHanzi").value = w.hanzi;
+      document.getElementById("wPinyin").value = w.pinyin;
+      document.getElementById("wMeaning").value = w.meaningVi;
+      document.getElementById("wPos").value = w.pos || "";
+      document.getElementById("wLevel").value = w.level || "Tự thêm";
+      document.getElementById("wTopic").value = w.topic || "";
+      document.getElementById("wExZh").value = w.exampleZh || "";
+      document.getElementById("wExPy").value = w.examplePinyin || "";
+      document.getElementById("wExVi").value = w.exampleVi || "";
+      document.getElementById("wImgUrl").value = (w.image && w.image.startsWith("http")) ? w.image : "";
+      tempImageData = (w.image && w.image.startsWith("data:")) ? w.image : "";
+      document.getElementById("wordModal").classList.add("open");
+    }
+
+    function saveWord() {
+      const hanzi = document.getElementById("wHanzi").value.trim();
+      const pinyin = document.getElementById("wPinyin").value.trim();
+      const meaningVi = document.getElementById("wMeaning").value.trim();
+      if (!hanzi || !pinyin || !meaningVi) { alert("Vui lòng nhập Chữ Hán, Pinyin và Nghĩa!"); return; }
+
+      const obj = {
+        id: editingWordId || `u_${Date.now()}`,
+        hanzi, pinyin, meaningVi,
+        pos: document.getElementById("wPos").value.trim() || "Danh từ",
+        level: document.getElementById("wLevel").value,
+        topic: document.getElementById("wTopic").value.trim() || "Chung",
+        exampleZh: document.getElementById("wExZh").value.trim(),
+        examplePinyin: document.getElementById("wExPy").value.trim(),
+        exampleVi: document.getElementById("wExVi").value.trim(),
+        image: tempImageData || document.getElementById("wImgUrl").value.trim()
+      };
+
+      const mine = getUserCustomWords();
+      const idx = mine.findIndex(x => x.id === obj.id);
+      if (idx >= 0) mine[idx] = obj;
+      else if (currentUser.role === "admin" && editingWordId && getSharedCatalog().some(x => x.id === editingWordId)) {
+        const cat = getSharedCatalog().map(x => x.id === editingWordId ? obj : x);
+        localStorage.setItem(KEYS.catalog, JSON.stringify(cat));
+      } else {
+        mine.unshift(obj);
+      }
+      localStorage.setItem(customWordsKey(currentUser.username), JSON.stringify(mine));
+      closeWordModal();
+      refreshFilters();
+      renderFlashcardQueue();
+      renderVocabTable();
+      updateHeaderStats();
+    }
+
+    function deleteWord(id, source) {
+      if (!confirm("Xóa từ này?")) return;
+      if (source === "server" && currentUser.role === "admin") {
+        localStorage.setItem(KEYS.catalog, JSON.stringify(getSharedCatalog().filter(x => x.id !== id)));
+      } else {
+        localStorage.setItem(customWordsKey(currentUser.username), JSON.stringify(getUserCustomWords().filter(x => x.id !== id)));
+      }
+      refreshFilters(); renderFlashcardQueue(); renderVocabTable(); updateHeaderStats();
+    }
+
+    // ====== IMAGE / CAMERA / BULK FILE IMPORT ======
+    function handleImageFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        tempImageData = reader.result;
+        const img = document.getElementById("wImgPreview");
+        img.src = tempImageData; img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleCamera() {
+      const box = document.getElementById("cameraBox");
+      if (box.style.display === "block") { stopCamera(); return; }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        document.getElementById("cameraVideo").srcObject = cameraStream;
+        box.style.display = "block";
+      } catch {
+        alert("Không thể mở camera (trình duyệt cần HTTPS hoặc localhost). Bạn vẫn có thể chọn file ảnh!");
+      }
+    }
+    function stopCamera() {
+      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
+      document.getElementById("cameraBox").style.display = "none";
+    }
+    function capturePhoto() {
+      const v = document.getElementById("cameraVideo");
+      const c = document.createElement("canvas");
+      c.width = v.videoWidth || 640; c.height = v.videoHeight || 480;
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+      tempImageData = c.toDataURL("image/jpeg", 0.78);
+      const img = document.getElementById("wImgPreview");
+      img.src = tempImageData; img.style.display = "block";
+      stopCamera();
+    }
+
+    function handleBulkFileImport(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = reader.result;
+        let imported = [];
+        try {
+          if (file.name.endsWith(".json")) {
+            imported = JSON.parse(text);
+          } else {
+            // CSV: hanzi,pinyin,meaningVi,pos,level,topic
+            imported = text.split(/\r?\n/).slice(1).map((line, i) => {
+              const [hanzi, pinyin, meaningVi, pos, level, topic] = line.split(",").map(s => (s || "").trim());
+              return hanzi ? { id: `csv_${Date.now()}_${i}`, hanzi, pinyin, meaningVi, pos: pos || "Danh từ", level: level || "Tự thêm", topic: topic || "Chung" } : null;
+            }).filter(Boolean);
+          }
+          const mine = [...imported, ...getUserCustomWords()];
+          localStorage.setItem(customWordsKey(currentUser.username), JSON.stringify(mine));
+          alert(`Đã nhập thành công ${imported.length} từ vựng!`);
+          refreshFilters(); renderFlashcardQueue(); renderVocabTable(); updateHeaderStats(); closeWordModal();
+        } catch (err) {
+          alert("File không đúng định dạng JSON/CSV.");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    // ====== SERVER SYNC & ADMIN ======
+    async function syncFromServerUrl() {
+      const url = document.getElementById("serverUrlInput").value.trim();
+      const msg = document.getElementById("serverSyncMsg");
+      if (!url) { msg.textContent = "Vui lòng nhập URL JSON kho từ."; return; }
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("JSON phải là một mảng từ vựng");
+        const cur = getSharedCatalog();
+        const ids = new Set(cur.map(x => x.hanzi));
+        const added = data.filter(x => x.hanzi && !ids.has(x.hanzi)).map((x, i) => ({ ...x, id: x.id || `srv_${Date.now()}_${i}` }));
+        localStorage.setItem(KEYS.catalog, JSON.stringify([...cur, ...added]));
+        msg.textContent = `✅ Đã đồng bộ thành công ${added.length} từ mới mà không ảnh hưởng tiến độ cá nhân.`;
+        refreshFilters(); renderFlashcardQueue(); renderVocabTable(); updateHeaderStats();
+      } catch (e) {
+        msg.textContent = `❌ Không tải được từ URL: ${e.message}`;
+      }
+    }
+
+    function adminPushCatalog() {
+      if (currentUser?.role !== "admin") return;
+      try {
+        const arr = JSON.parse(document.getElementById("adminJsonInput").value);
+        if (!Array.isArray(arr)) throw new Error("Phải là mảng JSON");
+        const cur = getSharedCatalog();
+        const merged = [...cur];
+        arr.forEach((x, i) => {
+          if (x.hanzi && !merged.some(m => m.hanzi === x.hanzi)) {
+            merged.push({ ...x, id: x.id || `adm_${Date.now()}_${i}` });
+          }
+        });
+        localStorage.setItem(KEYS.catalog, JSON.stringify(merged));
+        alert(`Đã cập nhật kho chung! Tổng số từ máy chủ: ${merged.length}`);
+        refreshFilters(); renderFlashcardQueue(); renderVocabTable(); updateHeaderStats();
+      } catch (e) {
+        alert("Lỗi JSON: " + e.message);
+      }
+    }
+
+    function downloadJson(data, name) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+      a.download = name; a.click();
+    }
+    function exportMyVocabJSON() { downloadJson(getAllWords(), `tu-vung-${currentUser.username}.json`); }
+    function exportCatalogJSON() { downloadJson(getSharedCatalog(), "vocab-catalog.json"); }
+
+    // ====== BOOT ======
+    (function init() {
+      ensureSeedData();
+      const savedTheme = localStorage.getItem(KEYS.theme) || "light";
+      document.documentElement.dataset.theme = savedTheme;
+      document.getElementById("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+      renderModeButtons();
+      const sess = localStorage.getItem(KEYS.session);
+      if (sess) loginUser(JSON.parse(sess));
+    })();
+  </script>
+</body>
+</html>
